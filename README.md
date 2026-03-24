@@ -1,116 +1,199 @@
-# 🖥️ Node.js Backend
+# 🖥️ Node.js Backend 2026
+
+> Backend robusto y escalable con Node.js 20+, configuración lista para producción con TypeScript, testing completo y CI/CD integrado.
 
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg)](https://nodejs.org)
-[![npm](https://img.shields.io/badge/npm-10+-orange.svg)](https://npmjs.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://docker.com)
+[![Security: Grype](https://img.shields.io/badge/Security-Grype-orange.svg)](.grype.yaml)
+[![CI/CD](https://img.shields.io/badge/GitHub%20Actions-Auto-blue.svg)](.github/workflows/)
 
 ## 📋 Descripción
 
-Backend robusto con Node.js para APIs y servicios. Incluye configuración lista para producción con seguridad, logging y testing.
+Backend empresarial construido con Node.js y TypeScript, siguiendo las mejores prácticas de la industria con arquitectura limpia, tests exhaustivos y despliegues automatizados.
 
 ## ✨ Características
 
-- ⚡ **Node.js 20+**: Runtime moderno con soporte a las últimas características
-- 🐳 **Docker**: Multi-stage builds para imágenes optimizadas
-- 🔒 **Seguridad**: Helmet.js, validación de entrada, sanitización
-- 📊 **Logging**: Winston con rotación de archivos y correlation IDs
-- ✅ **Testing Ready**: Estructura completa para tests con Jest
-- 📈 **CI/CD**: GitHub Actions para linting, testing y security scanning
+- ⚡ **Node.js 20+** - Runtime moderno con soporte ES Modules
+- 📦 **TypeScript 5** - Tipado estático opcional
+- 🏗️ **Arquitectura Limpia** - Separación clara de capas
+- 🔒 **Seguridad** - Helmet, JWT, Rate Limiting, validación Zod
+- 📊 **Logging** - Winston con correlación de IDs
+- ✅ **Testing** - Jest con coverage >80%
+- 🐳 **Docker** - Multi-stage builds optimizados
+- 🔍 **Security Scanning** - Grype en cada commit
+- 📈 **CI/CD** - GitHub Actions completo
+- 🗄️ **Database** - Prisma ORM con migrations
+- 📝 **API Documentation** - OpenAPI/Swagger
+- 🔄 **Environment Config** - dotenv con validación
 
-## 🚀 Instalación
+## 🚀 Inicio Rápido
 
 ### Prerequisites
 
 - Node.js 20+
 - npm 10+
+- Docker y Docker Compose (para desarrollo local)
 
-### Instalación Local
+### Instalación
 
 ```bash
-# Clonar el repositorio
-git clone https://github.com/alexkore12/nodejs-backend-20260321.git
-cd nodejs-backend-20260321
+# Clonar repositorio
+git clone https://github.com/alexkore12/nodejs-backend-20260323.git
+cd nodejs-backend-20260323
 
 # Instalar dependencias
 npm install
 
 # Configurar variables de entorno
 cp .env.example .env
-# Edita .env con tu configuración
+# Editar .env con tu configuración
 
 # Ejecutar en desarrollo
 npm run dev
 
-# Ejecutar en producción
-npm start
-```
-
-### Docker
-
-```bash
-# Construir imagen
-docker build -t nodejs-backend-20260321 .
-
-# Ejecutar contenedor
-docker run -p 3000:3000 --env-file .env nodejs-backend-20260321
+# Build y producción
+npm run build && npm start
 ```
 
 ### Docker Compose
 
 ```bash
+# Iniciar todos los servicios
 docker-compose up -d
+
+# Ver logs
+docker-compose logs -f app
+
+# Detener
+docker-compose down
 ```
 
-## ⚙️ Configuración
-
-| Variable | Descripción | Default |
-|----------|-------------|---------|
-| `PORT` | Puerto del servidor | 3000 |
-| `NODE_ENV` | Entorno de ejecución | development |
-| `LOG_LEVEL` | Nivel de logging | info |
-| `API_KEY` | Clave de API (producción) | - |
-
-## 📁 Estructura
+## 📁 Estructura del Proyecto
 
 ```
-nodejs-backend-20260321/
-├── .dockerignore
+nodejs-backend-20260323/
+├── src/
+│   ├── index.ts              # Entry point
+│   ├── app.ts                # Configuración Express
+│   ├── config/               # Configuraciones
+│   │   ├── index.ts
+│   │   ├── database.ts
+│   │   └── logger.ts
+│   ├── modules/              # Funcionalidades por dominio
+│   │   ├── users/
+│   │   │   ├── users.controller.ts
+│   │   │   ├── users.service.ts
+│   │   │   ├── users.repository.ts
+│   │   │   ├── users.routes.ts
+│   │   │   └── users.test.ts
+│   │   ├── auth/
+│   │   └── products/
+│   ├── shared/               # Código compartido
+│   │   ├── middleware/
+│   │   ├── utils/
+│   │   ├── errors/
+│   │   └── types/
+│   └── infrastructure/       # Integraciones externas
+│       ├── database/
+│       ├── cache/
+│       └── queue/
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── cd.yml
 ├── .env.example
-├── .github/workflows/
-├── .gitignore
 ├── .grype.yaml
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
-├── Dockerfile
-├── health_check.py
-├── LICENSE
-├── Makefile
-├── README.md
-├── SECURITY.md
 ├── docker-compose.yml
-├── index.js          # Entry point
-├── package.json
-├── scripts/          # Scripts auxiliares
-├── security.js       # Funciones de seguridad
-└── tests/            # Tests unitarios
+├── Dockerfile
+├── Makefile
+├── SECURITY.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── LICENSE
+└── README.md
 ```
 
-## 🏗️ API Endpoints
+## 🏗️ Arquitectura
 
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | `/health` | Health check |
-| GET | `/api/status` | Estado del servicio |
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      CLIENT REQUEST                         │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    PRESENTATION LAYER                        │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
+│  │   Routes    │  │ Controllers │  │     Middleware      │ │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    APPLICATION LAYER                        │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
+│  │  Services   │  │    DTOs     │  │   Use Cases/Flows   │ │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      DOMAIN LAYER                            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
+│  │   Entities   │  │ Interfaces  │  │   Domain Services   │ │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 INFRASTRUCTURE LAYER                         │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
+│  │ Repository  │  │    Cache    │  │   External APIs     │ │
+│  │  (Prisma)   │  │   (Redis)   │  │                     │ │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+```
 
-## 🤝 Contribuir
+## 🔧 Configuración
 
-¡Las contribuciones son bienvenidas! Por favor lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de enviar PRs.
+### Variables de Entorno
+
+```bash
+# Server
+NODE_ENV=development
+PORT=3000
+API_PREFIX=/api/v1
+
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/mydb
+
+# Redis
+REDIS_URL=redis://localhost:6379
+
+# JWT
+JWT_SECRET=your-super-secret-key
+JWT_EXPIRES_IN=7d
+JWT_REFRESH_EXPIRES_IN=30d
+
+# Security
+BCRYPT_ROUNDS=12
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+
+# Logging
+LOG_LEVEL=info
+LOG_FORMAT=json
+```
 
 ## 🧪 Testing
 
 ```bash
-# Ejecutar todos los tests
+# Todos los tests
 npm test
 
 # Coverage
@@ -118,64 +201,103 @@ npm run test:coverage
 
 # Watch mode
 npm run test:watch
+
+# Tests específicos
+npm test -- --grep "users"
 ```
 
-## 📈 CI/CD
+### Coverage Target
 
-Workflows de GitHub Actions incluidos:
-- ✅ Linting con ESLint
-- ✅ Tests con Jest
-- ✅ Security scanning con Grype
-- ✅ Docker build
+```
+------------------------|---------|----------|---------|---------|
+File                    | % Stmts | % Branch | % Funcs | % Lines |
+------------------------|---------|----------|---------|---------|
+src/modules/users/...   |   95.00 |    85.00 |  100.00 |   95.00 |
+src/shared/middleware/..|   90.00 |    80.00 |   90.00 |   90.00 |
+------------------------|---------|----------|---------|---------|
+All files               |   85.00 |    78.00 |   88.00 |   85.00 |
+```
 
-## 🚨 Troubleshooting
+## 📦 API Endpoints
 
-### Puerto en uso
+### Health
 
-**Problema:** `EADDRINUSE: address already in use`  
-**Solución:** Cambia el puerto en .env o杀死 el proceso que usa el puerto.
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/health` | Health check básico |
+| GET | `/health/ready` | Readiness probe |
+| GET | `/health/live` | Liveness probe |
+
+### Autenticación
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/api/v1/auth/register` | Registro |
+| POST | `/api/v1/auth/login` | Login |
+| POST | `/api/v1/auth/refresh` | Refresh token |
+| POST | `/api/v1/auth/logout` | Logout |
+
+### Usuarios
+
+| Método | Endpoint | Descripción | Auth |
+|--------|----------|-------------|------|
+| GET | `/api/v1/users` | Listar usuarios | Admin |
+| GET | `/api/v1/users/:id` | Obtener usuario | User |
+| PUT | `/api/v1/users/:id` | Actualizar | User |
+| DELETE | `/api/v1/users/:id` | Eliminar | Admin |
+
+## 🐳 Docker
 
 ```bash
-# Linux/Mac
-lsof -i :3000
-kill -9 <PID>
+# Desarrollo
+docker-compose up -d
 
-# Windows
-netstat -ano | findstr :3000
-taskkill /PID <PID> /F
+# Build producción
+docker build --target production -t backend:prod .
+
+# Ejecutar producción
+docker run -p 3000:3000 --env-file .env backend:prod
 ```
 
-### Errores de dependencias
-
-**Problema:** `npm install` falla  
-**Solución:** Limpia el cache de npm e intenta de nuevo.
+## 🔍 Security Scanning
 
 ```bash
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
+# Escanear imagen
+grype nodejs-backend-20260323:latest
+
+# Con threshold
+grype nodejs-backend-20260323:latest --fail-on critical
+
+# Escaneo de dependencias
+npm audit
 ```
 
-### Memory issues
+## 📈 CI/CD Pipeline
 
-**Problema:** Proceso killed por falta de memoria  
-**Solución:** Aumenta la memoria de Node.
-
-```bash
-NODE_OPTIONS=--max-old-space-size=4096 npm start
+```
+┌──────────┐    ┌────────┐    ┌────────┐    ┌─────────┐
+│  Lint    │───▶│ Test   │───▶│ Build  │───▶│ Security│
+└──────────┘    └────────┘    └────────┘    └─────────┘
+                                                   │
+                                                   ▼
+┌──────────┐    ┌────────┐    ┌────────┐    ┌─────────┐
+│ Deploy   │◀───│ Notify │◀───│ Push   │◀───│ Scan    │
+└──────────┘    └────────┘    └────────┘    └─────────┘
 ```
 
-## 🌐 Referencias
+## 🤝 Contribuir
 
-- [Node.js Documentation](https://nodejs.org/docs/)
-- [Express.js](https://expressjs.com/)
-- [Docker Docs](https://docs.docker.com/)
-- [Jest Testing](https://jestjs.io/)
+1. Fork → Branch → Commit → PR
+2. Seguir TypeScript style guide
+3. Mantener coverage >80%
+4. Actualizar documentación
 
-## 📝 Licencia
+## 📄 Licencia
 
-MIT - véase [LICENSE](LICENSE) para detalles.
+MIT - ver [LICENSE](LICENSE)
 
-## 👤 Autor
+## 🔗 Recursos
 
-- **Alex** - [@alexkore12](https://github.com/alexkore12)
+- [Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+- [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
